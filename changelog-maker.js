@@ -22,14 +22,8 @@ const { values, positionals } = parseArgs({
     format: { type: 'string' },
     group: { type: 'boolean', short: 'g' },
     help: { type: 'boolean', short: 'h' },
-    markdown: { type: 'boolean' },
-    md: { type: 'boolean' },
-    messageonly: { type: 'boolean' },
-    mo: { type: 'boolean' },
-    plaintext: { type: 'boolean', short: 'p' },
     quiet: { type: 'boolean', short: 'q' },
     reverse: { type: 'boolean' },
-    sha: { type: 'boolean' },
     'start-ref': { type: 'string' }
   }
 })

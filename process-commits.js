@@ -10,14 +10,6 @@ import { findMatchingPrs } from './find-matching-prs.js'
 function getFormat (argv) {
   if (argv.format && Object.values(formatType).includes(argv.format)) {
     return argv.format
-  } else if (argv.sha) {
-    return formatType.SHA
-  } else if (argv.plaintext || argv.p) {
-    return formatType.PLAINTEXT
-  } else if (argv.markdown || argv.md) {
-    return formatType.MARKDOWN
-  } else if (argv.messageonly || argv.mo) {
-    return formatType.MESSAGEONLY
   }
   return formatType.SIMPLE
 }
