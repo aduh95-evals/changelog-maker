@@ -28,16 +28,15 @@ const { values, positionals } = parseArgs({
   }
 })
 
-const argv = { ...values, _: positionals }
-const help = argv.help
+const help = values.help
 
 const pkgFile = join(process.cwd(), 'package.json')
 const pkgData = existsSync(pkgFile) ? JSON.parse(readFileSync(pkgFile)) : {}
 const pkgId = pkgtoId(pkgData)
 
 const ghId = {
-  user: argv._[0] || pkgId.user || 'nodejs',
-  repo: argv._[1] || (pkgId.name && stripScope(pkgId.name)) || 'node'
+  user: positionals[0] || pkgId.user || 'nodejs',
+  repo: positionals[1] || (pkgId.name && stripScope(pkgId.name)) || 'node'
 }
 debug(ghId)
 
@@ -61,8 +60,8 @@ function showUsage () {
 }
 
 async function run () {
-  const commitList = await commitToList(ghId, argv)
-  await processCommits(argv, ghId, commitList)
+  const commitList = await commitToList(ghId, values)
+  await processCommits(values, ghId, commitList)
 }
 
 run().catch((err) => {
