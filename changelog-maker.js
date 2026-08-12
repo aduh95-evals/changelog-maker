@@ -2,17 +2,40 @@
 
 import _debug from 'debug'
 import process from 'process'
-import minimist from 'minimist'
 import pkgtoId from 'pkg-to-id'
 import { existsSync, readFileSync } from 'fs'
 import { join } from 'path'
+import { parseArgs } from 'util'
 import { processCommits } from './process-commits.js'
 import { commitToList } from './commit-to-list.js'
 
 const debug = _debug('changelog-maker')
 
-const argv = minimist(process.argv.slice(2))
-const help = argv.h || argv.help
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    all: { type: 'boolean', short: 'a' },
+    'commit-url': { type: 'string' },
+    'end-ref': { type: 'string' },
+    'filter-release': { type: 'boolean' },
+    'find-matching-prs': { type: 'boolean' },
+    format: { type: 'string' },
+    group: { type: 'boolean', short: 'g' },
+    help: { type: 'boolean', short: 'h' },
+    markdown: { type: 'boolean' },
+    md: { type: 'boolean' },
+    messageonly: { type: 'boolean' },
+    mo: { type: 'boolean' },
+    plaintext: { type: 'boolean', short: 'p' },
+    quiet: { type: 'boolean', short: 'q' },
+    reverse: { type: 'boolean' },
+    sha: { type: 'boolean' },
+    'start-ref': { type: 'string' }
+  }
+})
+
+const argv = { ...values, _: positionals }
+const help = argv.help
 
 const pkgFile = join(process.cwd(), 'package.json')
 const pkgData = existsSync(pkgFile) ? JSON.parse(readFileSync(pkgFile)) : {}
